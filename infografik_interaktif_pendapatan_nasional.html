@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografik Digital: Pendapatan Nasional</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 231, 235, 0.8);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb, #0d9488);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen custom-scrollbar">
+
+    <nav class="sticky top-0 z-50 glass-card border-b border-slate-200 dark:border-slate-800 px-4 py-3 shadow-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold text-xl shadow-md">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg sm:text-xl tracking-tight leading-tight">Pendapatan Nasional</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Infografik Interaktif Ekonomi</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-4 text-sm font-medium">
+                <a href="#hierarki" class="hidden md:inline-block hover:text-blue-600 transition">Konsep Utama</a>
+                <a href="#pendekatan" class="hidden md:inline-block hover:text-blue-600 transition">3 Pendekatan</a>
+                <a href="#kalkulator" class="hidden md:inline-block hover:text-blue-600 transition">Kalkulator</a>
+                <a href="#kuis" class="hidden md:inline-block hover:text-blue-600 transition">Uji Pemahaman</a>
+                <button id="themeToggle" class="p-2 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:opacity-80 transition">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:inline"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative overflow-hidden pt-12 pb-16 px-4 bg-gradient-to-br from-blue-950 via-slate-900 to-indigo-950 text-white text-center">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-500/10 via-transparent to-transparent pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold tracking-wider uppercase mb-4 border border-blue-500/30">
+                Makroekonomi & Visualisasi Data
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
+                Memahami Roda Penggerak <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Pendapatan Nasional</span>
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+                Pendapatan Nasional adalah total nilai barang dan jasa yang dihasilkan oleh suatu negara dalam periode tertentu (biasanya 1 tahun). Simak konsep, rumus, dan simulasinya di bawah ini.
+            </p>
+
+            <!-- Grid KPI Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
+                <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-xl backdrop-blur">
+                    <div class="text-blue-400 text-sm font-semibold mb-1"><i class="fa-solid fa-globe mr-1"></i> PDB / GDP</div>
+                    <div class="text-xs text-slate-400">Total nilai produksi dalam wilayah domestik negara.</div>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-xl backdrop-blur">
+                    <div class="text-emerald-400 text-sm font-semibold mb-1"><i class="fa-solid fa-flag mr-1"></i> PNB / GNP</div>
+                    <div class="text-xs text-slate-400">Total nilai produksi warga negara (domestik & LN).</div>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-xl backdrop-blur">
+                    <div class="text-amber-400 text-sm font-semibold mb-1"><i class="fa-solid fa-calculator mr-1"></i> 3 Metode</div>
+                    <div class="text-xs text-slate-400">Produksi, Pendapatan, dan Pengeluaran.</div>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-xl backdrop-blur">
+                    <div class="text-purple-400 text-sm font-semibold mb-1"><i class="fa-solid fa-user-group mr-1"></i> Per Kapita</div>
+                    <div class="text-xs text-slate-400">Pendapatan rata-rata per penduduk negara.</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+
+        <section id="hierarki" class="scroll-mt-20">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">Hierarki & Penurunan Konsep Pendapatan</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+                    Klik atau jelajahi setiap tingkatan dari **GDP** hingga **Disposable Income (DI)** untuk melihat formula dan pengurangannya secara detail.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Cascade Visual Step Cards -->
+                <div class="lg:col-span-7 space-y-3">
+                    
+                    <!-- Step 1: GDP -->
+                    <div onclick="selectConcept('gdp')" id="card-gdp" class="concept-card cursor-pointer p-4 rounded-xl border-2 border-blue-500 bg-blue-50/50 dark:bg-blue-950/20 hover:shadow-lg transition">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center text-sm">1</span>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white">Gross Domestic Product (GDP / PDB)</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Pendapatan WNI Domestik + WNA Domestik</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-blue-500"></i>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: GNP -->
+                    <div onclick="selectConcept('gnp')" id="card-gnp" class="concept-card cursor-pointer p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 hover:border-emerald-500 hover:shadow-lg transition">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center text-sm">2</span>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white">Gross National Product (GNP / PNB)</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">GDP + Pendapatan Neto Luar Negeri</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: NNP -->
+                    <div onclick="selectConcept('nnp')" id="card-nnp" class="concept-card cursor-pointer p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 hover:border-amber-500 hover:shadow-lg transition">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-amber-600 text-white font-bold flex items-center justify-center text-sm">3</span>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white">Net National Product (NNP / PNN)</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">GNP - Penyusutan (Depresiasi)</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: NNI -->
+                    <div onclick="selectConcept('nni')" id="card-nni" class="concept-card cursor-pointer p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 hover:border-purple-500 hover:shadow-lg transition">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-bold flex items-center justify-center text-sm">4</span>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white">Net National Income (NNI)</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">NNP - Pajak Tidak Langsung + Subsidi</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: PI -->
+                    <div onclick="selectConcept('pi')" id="card-pi" class="concept-card cursor-pointer p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 hover:border-rose-500 hover:shadow-lg transition">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-rose-600 text-white font-bold flex items-center justify-center text-sm">5</span>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white">Personal Income (PI / Pendapatan Perseorangan)</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">NNI - (Laba Ditahan + Iuran + Pajak Perseroan) + Transfer Payment</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                        </div>
+                    </div>
+
+                    <!-- Step 6: DI -->
+                    <div onclick="selectConcept('di')" id="card-di" class="concept-card cursor-pointer p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 hover:border-cyan-500 hover:shadow-lg transition">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-cyan-600 text-white font-bold flex items-center justify-center text-sm">6</span>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white">Disposable Income (DI / Pendapatan Bebas)</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">PI - Pajak Langsung (Siap dibelanjakan/ditabung)</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Concept Detail Display Box -->
+                <div class="lg:col-span-5 sticky top-24">
+                    <div id="concept-detail-box" class="glass-card p-6 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700">
+                        <div class="flex items-center justify-between mb-4">
+                            <span id="detail-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300">Konsep #1</span>
+                            <i id="detail-icon" class="fa-solid fa-globe text-2xl text-blue-600"></i>
+                        </div>
+                        <h3 id="detail-title" class="text-xl font-bold mb-2">Gross Domestic Product (GDP)</h3>
+                        <p id="detail-desc" class="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+                            Total nilai pasar barang dan jasa akhir yang dihasilkan oleh seluruh unit ekonomi di dalam wilayah suatu negara, termasuk faktor produksi milik warga negara asing di dalam negeri.
+                        </p>
+                        
+                        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 mb-6 border border-slate-200 dark:border-slate-700">
+                            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Formula Perhitungan</div>
+                            <div id="detail-formula" class="font-mono text-sm font-bold text-blue-600 dark:text-blue-400">
+                                GDP = Pendapatan WNI Dalam Negeri + Pendapatan WNA Dalam Negeri
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs">
+                            <div class="font-semibold text-slate-500">Poin Penting:</div>
+                            <ul id="detail-points" class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-400">
+                                <li>Berbasis kewilayahan/teritorial (Domestik).</li>
+                                <li>Menjadi indikator utama ukuran perekonomian suatu negara.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pendekatan" class="scroll-mt-20">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">3 Pendekatan Perhitungan Pendapatan Nasional</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+                    Metodologi standar yang digunakan oleh badan pusat statistik untuk mengukur Produk Domestik Bruto / Pendapatan Nasional.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Pendekatan Produksi -->
+                <div class="glass-card p-6 rounded-2xl shadow-md hover:shadow-xl transition border-t-4 border-t-blue-500 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fa-solid fa-industry"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">1. Pendekatan Produksi</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                            Menjumlahkan **Nilai Tambah (Value Added)** dari barang dan jasa yang dihasilkan oleh sektor-sektor produksi dalam periode tertentu (mencegah *double counting*).
+                        </p>
+                    </div>
+                    <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+                        <div class="text-[10px] font-semibold text-slate-400 uppercase">Rumus:</div>
+                        <div class="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">
+                            Y = Σ (P<sub>i</sub> × Q<sub>i</sub>)
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-1">P = Harga Barang/Jasa, Q = Jumlah Barang/Jasa</div>
+                    </div>
+                </div>
+
+                <!-- Pendekatan Pendapatan -->
+                <div class="glass-card p-6 rounded-2xl shadow-md hover:shadow-xl transition border-t-4 border-t-emerald-500 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">2. Pendekatan Pendapatan</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                            Menjumlahkan seluruh **pendapatan yang diterima pemilik faktor produksi** (Sewa, Upah, Bunga, dan Laba usaha).
+                        </p>
+                    </div>
+                    <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+                        <div class="text-[10px] font-semibold text-slate-400 uppercase">Rumus:</div>
+                        <div class="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                            Y = r + w + i + p
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-1">r = Rent, w = Wage, i = Interest, p = Profit</div>
+                    </div>
+                </div>
+
+                <!-- Pendekatan Pengeluaran -->
+                <div class="glass-card p-6 rounded-2xl shadow-md hover:shadow-xl transition border-t-4 border-t-purple-500 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">3. Pendekatan Pengeluaran</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                            Menjumlahkan seluruh **pengeluaran yang dilakukan oleh 4 pelaku ekonomi** (Rumah Tangga, Perusahaan, Pemerintah, dan Luar Negeri).
+                        </p>
+                    </div>
+                    <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+                        <div class="text-[10px] font-semibold text-slate-400 uppercase">Rumus:</div>
+                        <div class="font-mono text-xs font-bold text-purple-600 dark:text-purple-400">
+                            Y = C + I + G + (X - M)
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-1">C=Konsumsi, I=Investasi, G=Pemerintah, X=Ekspor, M=Impor</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kalkulator" class="scroll-mt-20">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800">
+                <div class="max-w-3xl mb-8">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Simulator Interaktif</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-2">Kalkulator Simulasi Pendapatan Nasional</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">
+                        Masukkan estimasi komponen pengeluaran perekonomian untuk melihat kalkulasi total Pendapatan Nasional (PDB) serta komposisinya secara *real-time*.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Form Controls -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <!-- C Slider -->
+                        <div>
+                            <div class="flex justify-between items-center text-sm font-semibold mb-2">
+                                <label for="calcC" class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-blue-500"></span> Konsumsi Rumah Tangga (C)
+                                </label>
+                                <span class="text-blue-600 dark:text-blue-400 font-mono font-bold" id="valC">Rp 500 T</span>
+                            </div>
+                            <input type="range" id="calcC" min="100" max="2000" step="50" value="500" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                        </div>
+
+                        <!-- I Slider -->
+                        <div>
+                            <div class="flex justify-between items-center text-sm font-semibold mb-2">
+                                <label for="calcI" class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span> Investasi Perusahaan (I)
+                                </label>
+                                <span class="text-emerald-600 dark:text-emerald-400 font-mono font-bold" id="valI">Rp 350 T</span>
+                            </div>
+                            <input type="range" id="calcI" min="50" max="1500" step="25" value="350" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                        </div>
+
+                        <!-- G Slider -->
+                        <div>
+                            <div class="flex justify-between items-center text-sm font-semibold mb-2">
+                                <label for="calcG" class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-amber-500"></span> Pengeluaran Pemerintah (G)
+                                </label>
+                                <span class="text-amber-600 dark:text-amber-400 font-mono font-bold" id="valG">Rp 250 T</span>
+                            </div>
+                            <input type="range" id="calcG" min="50" max="1200" step="25" value="250" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-600">
+                        </div>
+
+                        <!-- X Slider -->
+                        <div>
+                            <div class="flex justify-between items-center text-sm font-semibold mb-2">
+                                <label for="calcX" class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-purple-500"></span> Ekspor Barang & Jasa (X)
+                                </label>
+                                <span class="text-purple-600 dark:text-purple-400 font-mono font-bold" id="valX">Rp 200 T</span>
+                            </div>
+                            <input type="range" id="calcX" min="0" max="1000" step="20" value="200" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-purple-600">
+                        </div>
+
+                        <!-- M Slider -->
+                        <div>
+                            <div class="flex justify-between items-center text-sm font-semibold mb-2">
+                                <label for="calcM" class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span> Impor Barang & Jasa (M)
+                                </label>
+                                <span class="text-rose-600 dark:text-rose-400 font-mono font-bold" id="valM">Rp 150 T</span>
+                            </div>
+                            <input type="range" id="calcM" min="0" max="1000" step="20" value="150" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-rose-600">
+                        </div>
+                    </div>
+
+                    <!-- Result & Visualization -->
+                    <div class="lg:col-span-6 flex flex-col items-center justify-center bg-slate-100/60 dark:bg-slate-800/40 p-6 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <div class="text-center mb-4">
+                            <span class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Total Pendapatan Nasional (Y)</span>
+                            <div id="totalY" class="text-3xl sm:text-4xl font-extrabold text-blue-600 dark:text-blue-400 font-mono mt-1">
+                                Rp 1.150 Triliun
+                            </div>
+                            <div id="netExportsBadge" class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                                Ekspor Neto (X - M): +Rp 50 Triliun (Surplus)
+                            </div>
+                        </div>
+
+                        <!-- Donut Chart Container -->
+                        <div class="w-full max-w-[280px] h-[280px] relative">
+                            <canvas id="incomeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="scroll-mt-20">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">Diagram Arus Lingkar Ekonomi (Circular Flow Diagram)</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+                    Bagaimana arus pendapatan dan faktor produksi bergerak di antara 4 pelaku utama ekonomi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-600 flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-house-user"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-1">Rumah Tangga Konsumen (RTK)</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Penyedia faktor produksi (tenaga kerja, tanah, modal) & konsumen akhir barang/jasa.
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-1">Rumah Tangga Produsen (RTP)</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Mengkombinasikan faktor produksi untuk menghasilkan barang/jasa & membayar balas jasa (sewa, upah, bunga, laba).
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-600 flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-1">Pemerintah (RTN)</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Regulator ekonomi, pemungut pajak dari RTK/RTP, dan penyedia subsidi serta fasilitas publik.
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-purple-100 dark:bg-purple-900/40 text-purple-600 flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-plane"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-1">Masyarakat Luar Negeri (RTLN)</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Mitra perdagangan internasional untuk kegiatan ekspor dan impor barang, jasa, serta investasi modal.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="kuis" class="scroll-mt-20">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200 dark:border-slate-800">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Uji Pemahaman</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-2">Kuis Singkat Pendapatan Nasional</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">
+                        Tes pemahaman Anda mengenai rumus dan konsep pendapatan nasional dalam 3 pertanyaan ringkas.
+                    </p>
+                </div>
+
+                <div id="quizContainer" class="max-w-2xl mx-auto space-y-6">
+                    <!-- Question 1 -->
+                    <div class="bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-semibold text-sm sm:text-base mb-3">1. Komponen apa yang mengurangi Gross National Product (GNP) untuk menghasilkan Net National Product (NNP)?</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                            <button onclick="checkAnswer(1, 'A', this)" class="q1-btn p-3 rounded-xl border border-slate-300 dark:border-slate-600 text-left hover:bg-slate-200 dark:hover:bg-slate-700 transition">A. Pajak Langsung</button>
+                            <button onclick="checkAnswer(1, 'B', this)" class="q1-btn p-3 rounded-xl border border-slate-300 dark:border-slate-600 text-left hover:bg-slate-200 dark:hover:bg-slate-700 transition">B. Penyusutan (Depresiasi)</button>
+                            <button onclick="checkAnswer(1, 'C', this)" class="q1-btn p-3 rounded-xl border border-slate-300 dark:border-slate-600 text-left hover:bg-slate-200 dark:hover:bg-slate-700 transition">C. Transfer Payment</button>
+                            <button onclick="checkAnswer(1, 'D', this)" class="q1-btn p-3 rounded-xl border border-slate-300 dark:border-slate-600 text-left hover:bg-slate-200 dark:hover:bg-slate-700 transition">D. Laba Ditahan</button>
+                        </div>
+                        <div id="quizFeedback1" class="hidden mt-3 text-xs font-bold p-2 rounded-lg"></div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-semibold text-sm sm:text-base mb-3">2. Dalam pendekatan pengeluaran, rumus perhitungan Pendapatan Nasional (Y) adalah...</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                            <button onclick="checkAnswer(2, 'A', this)" class="q2-btn p-3 rounded-xl border border-slate-300 dark:border-slate-600 text-left hover:bg-slate-200 dark:hover:bg-slate-700 transition">A. Y = r + w + i + p</button>
+                            <button onclick="checkAnswer(2, 'B', this)" class="q2-btn p-3 rounded-xl border border-slate-300 dark:border-slate-600 text-left hover:bg-slate-200 dark:hover:bg-slate-700 transition">B. Y = C + I + G + (X - M)</button>
+                            <button onclick="checkAnswer(2, 'C', this)" class="q2-btn p-3 rounded-xl border border-slate-300 dark:border-slate-600 text-left hover:bg-slate-200 dark:hover:bg-slate-700 transition">C. Y = (P1 x Q1) + (P2 x Q2)</button>
+                            <button onclick="checkAnswer(2, 'D', this)" class="q2-btn p-3 rounded-xl border border-slate-300 dark:border-slate-600 text-left hover:bg-slate-200 dark:hover:bg-slate-700 transition">D. Y = PI - Pajak Langsung</button>
+                        </div>
+                        <div id="quizFeedback2" class="hidden mt-3 text-xs font-bold p-2 rounded-lg"></div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-semibold text-sm sm:text-base mb-3">3. Pendapatan yang siap dibelanjakan atau ditabung oleh individu setelah dikurangi pajak langsung disebut...</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                            <button onclick="checkAnswer(3, 'A', this)" class="q3-btn p-3 rounded-xl border border-slate-300 dark:border-slate-600 text-left hover:bg-slate-200 dark:hover:bg-slate-700 transition">A. Personal Income (PI)</button>
+                            <button onclick="checkAnswer(3, 'B', this)" class="q3-btn p-3 rounded-xl border border-slate-300 dark:border-slate-600 text-left hover:bg-slate-200 dark:hover:bg-slate-700 transition">B. Gross Domestic Product (GDP)</button>
+                            <button onclick="checkAnswer(3, 'C', this)" class="q3-btn p-3 rounded-xl border border-slate-300 dark:border-slate-600 text-left hover:bg-slate-200 dark:hover:bg-slate-700 transition">C. Disposable Income (DI)</button>
+                            <button onclick="checkAnswer(3, 'D', this)" class="q3-btn p-3 rounded-xl border border-slate-300 dark:border-slate-600 text-left hover:bg-slate-200 dark:hover:bg-slate-700 transition">D. Net National Income (NNI)</button>
+                        </div>
+                        <div id="quizFeedback3" class="hidden mt-3 text-xs font-bold p-2 rounded-lg"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                © 2026 Infografik Interaktif Ekonomi - Pendapatan Nasional
+            </div>
+            <div class="flex gap-4 text-slate-400">
+                <span><i class="fa-solid fa-book-open mr-1"></i> Materi Ekonomi Makro</span>
+                <span><i class="fa-solid fa-lightbulb mr-1"></i> Visual Edukatif</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data for Concept Detail Cascade
+        const conceptsData = {
+            gdp: {
+                badge: 'Konsep #1',
+                icon: 'fa-globe',
+                color: 'text-blue-600',
+                title: 'Gross Domestic Product (GDP / PDB)',
+                desc: 'Total nilai pasar barang dan jasa akhir yang dihasilkan oleh seluruh unit ekonomi di dalam wilayah suatu negara dalam periode satu tahun, tanpa memandang kewarganegaraan pemilik modal.',
+                formula: 'GDP = Produk WNI Domestik + Produk WNA Domestik',
+                points: [
+                    'Berbasis Wilayah / Teritorial.',
+                    'Menghitung seluruh produksi di dalam negeri.',
+                    'Indikator ukuran skala ekonomi nasional.'
+                ]
+            },
+            gnp: {
+                badge: 'Konsep #2',
+                icon: 'fa-flag',
+                color: 'text-emerald-600',
+                title: 'Gross National Product (GNP / PNB)',
+                desc: 'Total nilai barang dan jasa yang dihasilkan oleh seluruh warga negara suatu negara, baik yang tinggal di dalam negeri maupun di luar negeri.',
+                formula: 'GNP = GDP + (Pendapatan WNI di Luar Negeri - Pendapatan WNA di Dalam Negeri)',
+                points: [
+                    'Berbasis Kewarganegaraan.',
+                    'Memperhitungkan faktor pendapatan netto luar negeri (FPNLN).',
+                    'Jika FPNLN negatif (Impor faktor > Ekspor faktor), maka GDP > GNP.'
+                ]
+            },
+            nnp: {
+                badge: 'Konsep #3',
+                icon: 'fa-calculator',
+                color: 'text-amber-600',
+                title: 'Net National Product (NNP / PNN)',
+                desc: 'Jumlah barang dan jasa yang dihasilkan masyarakat setelah dikurangi nilai penyusutan barang-barang modal (alat/mesin produksi).',
+                formula: 'NNP = GNP - Penyusutan (Depresiasi Barang Modal)',
+                points: [
+                    'Memperhitungkan keausan alat/mesin produksi.',
+                    'Penyusutan adalah penggantian barang modal yang terpakai.'
+                ]
+            },
+            nni: {
+                badge: 'Konsep #4',
+                icon: 'fa-chart-pie',
+                color: 'text-purple-600',
+                title: 'Net National Income (NNI)',
+                desc: 'Pendapatan yang dihitung menurut jumlah balas jasa yang diterima oleh masyarakat sebagai pemilik faktor produksi.',
+                formula: 'NNI = NNP - Pajak Tidak Langsung + Subsidi',
+                points: [
+                    'Pajak tidak langsung (seperti PPN/PPnBM) dikurangi karena bukan pendapatan pemilik faktor.',
+                    'Subsidi ditambahkan karena meningkatkan pendapatan nasional tanpa mempengaruhi nilai barang.'
+                ]
+            },
+            pi: {
+                badge: 'Konsep #5',
+                icon: 'fa-user',
+                color: 'text-rose-600',
+                title: 'Personal Income (PI / Pendapatan Perseorangan)',
+                desc: 'Jumlah seluruh pendapatan yang benar-benar diterima oleh setiap orang dalam masyarakat, termasuk pendapatan tanpa melakukan kegiatan langsung (seperti pensiunan/beasiswa).',
+                formula: 'PI = NNI - (Laba Ditahan + Iuran Asuransi/Sosial + Pajak Perseroan) + Transfer Payment',
+                points: [
+                    'Transfer Payment = pembayaran subsidi/bantuan dari pemerintah (misal: PKH, pensiun).',
+                    'Laba ditahan & iuran dikurangi karena tidak langsung diterima masyarakat.'
+                ]
+            },
+            di: {
+                badge: 'Konsep #6',
+                icon: 'fa-wallet',
+                color: 'text-cyan-600',
+                title: 'Disposable Income (DI / Pendapatan Bebas)',
+                desc: 'Pendapatan yang siap untuk dimanfaatkan oleh pemiliknya untuk membeli barang dan jasa konsumsi, serta sisanya dijadikan tabungan atau investasi.',
+                formula: 'DI = PI - Pajak Langsung (Pajak Penghasilan / PPh)',
+                points: [
+                    'Merupakan uang bersih yang siap dibelanjakan (DI = C + S).',
+                    'C = Consumption (Konsumsi), S = Saving (Tabungan).'
+                ]
+            }
+        };
+
+        function selectConcept(key) {
+            const data = conceptsData[key];
+            if (!data) return;
+
+            // Update UI Active states
+            document.querySelectorAll('.concept-card').forEach(card => {
+                card.classList.remove('border-2', 'border-blue-500', 'bg-blue-50/50', 'dark:bg-blue-950/20');
+                card.classList.add('border-slate-200', 'dark:border-slate-800', 'bg-white', 'dark:bg-slate-800');
+            });
+
+            const activeCard = document.getElementById(`card-${key}`);
+            if (activeCard) {
+                activeCard.classList.remove('border-slate-200', 'dark:border-slate-800', 'bg-white', 'dark:bg-slate-800');
+                activeCard.classList.add('border-2', 'border-blue-500', 'bg-blue-50/50', 'dark:bg-blue-950/20');
+            }
+
+            // Update Detail Box Content
+            document.getElementById('detail-badge').innerText = data.badge;
+            document.getElementById('detail-icon').className = `fa-solid ${data.icon} text-2xl ${data.color}`;
+            document.getElementById('detail-title').innerText = data.title;
+            document.getElementById('detail-desc').innerText = data.desc;
+            document.getElementById('detail-formula').innerText = data.formula;
+
+            const pointsUl = document.getElementById('detail-points');
+            pointsUl.innerHTML = '';
+            data.points.forEach(pt => {
+                const li = document.createElement('li');
+                li.innerText = pt;
+                pointsUl.appendChild(li);
+            });
+        }
+
+        // Initialize Chart.js for Calculator Simulator
+        let incomeChart;
+        function initChart() {
+            const ctx = document.getElementById('incomeChart').getContext('2d');
+            incomeChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Konsumsi (C)', 'Investasi (I)', 'Pemerintah (G)', 'Ekspor Neto (X-M)'],
+                    datasets: [{
+                        data: [500, 350, 250, 50],
+                        backgroundColor: [
+                            '#3b82f6', // blue
+                            '#10b981', // emerald
+                            '#f59e0b', // amber
+                            '#8b5cf6'  // purple
+                        ],
+                        borderWidth: 2,
+                        borderColor: 'transparent'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { family: 'Inter', size: 11 },
+                                boxWidth: 12
+                            }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        }
+
+        // Update Calculator Values
+        function updateCalculator() {
+            const c = parseInt(document.getElementById('calcC').value);
+            const i = parseInt(document.getElementById('calcI').value);
+            const g = parseInt(document.getElementById('calcG').value);
+            const x = parseInt(document.getElementById('calcX').value);
+            const m = parseInt(document.getElementById('calcM').value);
+
+            document.getElementById('valC').innerText = `Rp ${c} T`;
+            document.getElementById('valI').innerText = `Rp ${i} T`;
+            document.getElementById('valG').innerText = `Rp ${g} T`;
+            document.getElementById('valX').innerText = `Rp ${x} T`;
+            document.getElementById('valM').innerText = `Rp ${m} T`;
+
+            const netX = x - m;
+            const totalY = c + i + g + netX;
+
+            document.getElementById('totalY').innerText = `Rp ${totalY.toLocaleString('id-ID')} Triliun`;
+            
+            const netBadge = document.getElementById('netExportsBadge');
+            if (netX >= 0) {
+                netBadge.className = "inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300";
+                netBadge.innerText = `Ekspor Neto (X - M): +Rp ${netX} Triliun (Surplus Perdagangan)`;
+            } else {
+                netBadge.className = "inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300";
+                netBadge.innerText = `Ekspor Neto (X - M): -Rp ${Math.abs(netX)} Triliun (Defisit Perdagangan)`;
+            }
+
+            // Update Chart Data
+            if (incomeChart) {
+                incomeChart.data.datasets[0].data = [c, i, g, Math.max(0, netX)];
+                incomeChart.update();
+            }
+        }
+
+        // Quiz Handling
+        const answers = { 1: 'B', 2: 'B', 3: 'C' };
+        function checkAnswer(qNum, selectedOption, btn) {
+            const feedbackEl = document.getElementById(`quizFeedback${qNum}`);
+            const buttons = document.querySelectorAll(`.q${qNum}-btn`);
+
+            buttons.forEach(b => {
+                b.classList.remove('bg-emerald-100', 'bg-rose-100', 'dark:bg-emerald-900/40', 'dark:bg-rose-900/40', 'border-emerald-500', 'border-rose-500');
+            });
+
+            if (selectedOption === answers[qNum]) {
+                btn.classList.add('bg-emerald-100', 'dark:bg-emerald-900/40', 'border-emerald-500');
+                feedbackEl.className = "mt-3 text-xs font-bold p-2.5 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 block";
+                feedbackEl.innerHTML = "<i class='fa-solid fa-circle-check mr-1'></i> Benar! " + 
+                    (qNum === 1 ? "GNP dikurangi Penyusutan untuk mendapatkan NNP." : 
+                     qNum === 2 ? "Pendekatan Pengeluaran menghitung C + I + G + (X - M)." : 
+                     "Disposable Income (DI) adalah pendapatan bersih siap pakai.");
+            } else {
+                btn.classList.add('bg-rose-100', 'dark:bg-rose-900/40', 'border-rose-500');
+                feedbackEl.className = "mt-3 text-xs font-bold p-2.5 rounded-lg bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 block";
+                feedbackEl.innerHTML = "<i class='fa-solid fa-circle-xmark mr-1'></i> Kurang tepat, coba lagi!";
+            }
+        }
+
+        // Dark Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Add Input Event Listeners for Calculator Sliders
+        ['calcC', 'calcI', 'calcG', 'calcX', 'calcM'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateCalculator);
+        });
+
+        // Initialize on Load
+        window.onload = function() {
+            initChart();
+            updateCalculator();
+        };
+    </script>
+</body>
+</html>
